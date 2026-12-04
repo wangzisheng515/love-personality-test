@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7e8ef">
+<title>测测你的恋爱人格</title>
+<style>
+:root{--pink:#ef8eae;--deep:#9e5275;--ink:#493b45;--muted:#8b7b85;--paper:#fffafc;--line:#f2dce6}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#fff3f7,#f4efff);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);min-height:100vh;padding:22px 14px}
+.wrap{max-width:680px;margin:0 auto}.hero{text-align:center;padding:28px 10px 18px}.tag{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:30px;padding:7px 14px;color:var(--deep);font-size:12px;letter-spacing:2px}
+h1{font-size:clamp(28px,7vw,42px);margin:16px 0 9px;letter-spacing:1px}.sub{color:var(--muted);font-size:14px;line-height:1.8}
+.panel{background:rgba(255,255,255,.9);border:1px solid #fff;border-radius:24px;padding:24px;box-shadow:0 16px 45px rgba(142,91,119,.10)}
+.start-art{font-size:54px;text-align:center;margin:8px}.center{text-align:center}.btn{border:0;border-radius:30px;padding:14px 24px;background:linear-gradient(100deg,#ef91b2,#c58ee8);color:#fff;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 8px 18px #e9c7d8}.btn.secondary{background:#fff;color:var(--deep);border:1px solid var(--line);box-shadow:none}.btn:active{transform:scale(.98)}
+.note{font-size:12px;color:var(--muted);line-height:1.8;margin-top:16px}
+.hidden{display:none!important}.topline{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px;margin-bottom:12px}.bar{height:8px;background:#f7e6ee;border-radius:9px;overflow:hidden;margin-bottom:26px}.fill{height:100%;width:0;background:linear-gradient(90deg,#ef91b2,#b68ce7);transition:width .25s}
+.qnum{color:var(--deep);font-size:13px;font-weight:700}.question{font-size:22px;line-height:1.5;margin:12px 0 22px}.answers{display:grid;gap:11px}.answer{width:100%;text-align:left;border:1px solid var(--line);border-radius:15px;padding:15px;background:#fff;color:var(--ink);font-size:15px;line-height:1.55;cursor:pointer}.answer.selected{border:2px solid var(--pink);background:#fff2f7;color:var(--deep);font-weight:600}.nav{display:flex;gap:12px;margin-top:22px}.nav button{flex:1}
+.result-icon{font-size:62px;text-align:center;margin:8px}.result-name{text-align:center;color:var(--deep);font-size:30px;margin:6px}.result-sub{text-align:center;color:var(--muted);font-size:14px}.score{background:#fff3f7;border-radius:16px;padding:16px;margin:20px 0;line-height:1.8}.result h3{font-size:17px;margin:20px 0 8px;color:var(--deep)}.result p{line-height:1.85;margin:0;color:#665762}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.chip{background:#fbedf3;color:#9e5275;padding:7px 11px;border-radius:20px;font-size:12px}
+footer{text-align:center;color:#a4939d;font-size:11px;padding:22px 0}
+@media(max-width:420px){.panel{padding:19px}.question{font-size:20px}.nav{gap:8px}.btn{padding:13px 18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero"><span class="tag">LOVE PERSONALITY TEST</span><h1>测测你的恋爱人格</h1><div class="sub">40道趣味选择题，发现你在亲密关系中的隐藏模式<br>没有标准答案，跟随真实的自己就好。</div></header>
+<section id="intro" class="panel">
+<div class="start-art">💗</div><h2 class="center">你的恋爱说明书，正在生成</h2>
+<p class="center sub">从心动、相处到冲突与安全感，看看你是哪一种恋爱人格。</p>
+<div class="center" style="margin-top:24px"><button class="btn" onclick="startTest()">开始测试 →</button></div>
+<p class="note center">预计用时 5–8 分钟 · 共40题 · 单选题<br>本测试仅供娱乐与自我探索，不构成心理诊断。</p>
+</section>
+<section id="quiz" class="panel hidden">
+<div class="topline"><span id="progressText">第1题 / 共40题</span><span>认真选择更接近你的答案</span></div>
+<div class="bar"><div id="progress" class="fill"></div></div>
+<div class="qnum" id="qnum">QUESTION 01</div><div class="question" id="question"></div>
+<div id="answers" class="answers"></div>
+<div class="nav"><button class="btn secondary" id="prev" onclick="previous()" disabled>← 上一题</button><button class="btn" id="next" onclick="next()" disabled>下一题 →</button></div>
+</section>
+<section id="result" class="panel hidden result">
+<div class="result-icon" id="resultIcon"></div><div class="result-name" id="resultName"></div><div class="result-sub" id="resultSub"></div>
+<div class="score" id="resultSummary"></div>
+<h3>💌 你的恋爱画像</h3><p id="description"></p>
+<h3>✨ 你的恋爱优势</h3><p id="strength"></p>
+<h3>🌱 可以留意的地方</h3><p id="growth"></p>
+<h3>💕 相处关键词</h3><div class="chips" id="keywords"></div>
+<div class="center" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px"><button class="btn" onclick="restart()">再测一次</button><button class="btn secondary" onclick="shareResult()">分享结果</button></div>
+<p class="note center">结果由你的作答倾向生成，仅供娱乐和自我了解。</p>
+</section>
+<footer>Made with ♥ · 测测你的恋爱人格</footer>
+</div>
+<script>
+const questions = [
+["当你对一个人产生好感时，你通常会：",["主动创造聊天和见面的机会","先观察对方，确认信号后再靠近","表现得和平时一样，心里却很在意","容易害羞，等对方先行动"]],
+["喜欢的人很久没回复你，你会：",["忙自己的事，等对方有空再聊","忍不住猜测是不是自己做错了什么","再发一条消息确认情况","表面不在意，心里慢慢降温"]],
+["你理想中的恋爱节奏是：",["热烈直接，快速确认彼此心意","循序渐进，慢慢建立信任","有空间也有陪伴，保持平衡","顺其自然，不想被节奏绑住"]],
+["伴侣临时取消约会，你最在意：",["有没有提前说明和合理解释","对方是否在意我的感受","能不能尽快重新安排","这种情况是否经常发生"]],
+["发生争执时，你更倾向于：",["马上沟通，把问题说开","先冷静一会儿再谈","希望对方先来缓和气氛","不想争吵，倾向于退让"]],
+["你表达爱意的方式更像：",["直接说出来，也会主动拥抱","用行动照顾对方","记住细节，提供情绪支持","分享时间和日常陪伴"]],
+["伴侣需要独处时，你会：",["尊重空间，安排自己的生活","有一点失落，但会理解","想知道是不是关系出了问题","也很享受自己的独处时间"]],
+["你最需要伴侣给予：",["明确的回应和热情","稳定、可靠的承诺","理解、倾听与共情","信任以及个人空间"]],
+["面对关系中的不确定，你通常：",["主动确认关系状态","容易反复思考细节","给彼此时间观察","不确定就先把重心放回自己"]],
+["你更喜欢哪种约会：",["临时起意、充满惊喜","提前计划、安心舒适","深入聊天、分享心事","各做喜欢的事，也能自在相处"]],
+["伴侣犯了一个小错误，你会：",["直接指出，希望及时改进","先理解原因，再温和沟通","不太计较，愿意包容","看是否触及自己的原则"]],
+["你在恋爱中最怕：",["热情消退，关系变得平淡","被欺骗或突然抛下","不被理解，情绪无人回应","失去自我和自由"]],
+["收到伴侣精心准备的礼物，你会：",["立刻表达惊喜和喜欢","感动很久，也会认真回礼","更在意礼物背后的心意","开心收下，但不太擅长表达"]],
+["当伴侣情绪低落时，你会：",["主动陪伴，想办法让对方开心","耐心倾听，先不急着给建议","给对方空间，等其愿意开口","询问对方需要什么帮助"]],
+["你希望恋爱中的沟通频率：",["每天多次分享，保持热络","每天有稳定联系就好","不必频繁，但交流要有质量","各自忙碌，有事再联系也可以"]],
+["如果你感到吃醋，你会：",["坦白说出自己的感受","旁敲侧击地确认情况","先观察，不轻易表露","提醒自己尊重彼此边界"]],
+["你做重要决定时，希望伴侣：",["和我一起讨论并支持我","给出实际建议","相信我的判断，不施加压力","陪伴即可，决定由我自己做"]],
+["恋爱中出现分歧，你最希望：",["找到双方都满意的方案","先被理解，再讨论对错","各退一步，不要伤感情","保留不同意见也没关系"]],
+["你对未来关系的期待：",["一起体验新鲜事物、共同成长","稳定长久，建立共同生活","精神契合，彼此懂得","独立而亲密，互不束缚"]],
+["当你发现自己投入更多时，你会：",["主动表达，希望关系更对等","感到不安，想确认对方心意","减少投入，观察对方行动","接受差异，再判断是否适合"]],
+["你更容易被哪种特质吸引：",["自信热情、有行动力","成熟稳重、说到做到","温柔细腻、善于共情","有趣独立、有自己的世界"]],
+["伴侣忘记了一个对你重要的日子，你会：",["直接告诉对方自己很在意","有些难过，希望对方主动补偿","理解偶尔疏忽，但会提醒","看对方平时是否用心"]],
+["你在关系中更像：",["带动气氛、主动表达的人","默默付出、稳定支持的人","敏锐感知、善于理解的人","保持边界、理性平衡的人"]],
+["你最认可的爱情观是：",["喜欢就勇敢表达","爱是长期稳定的行动","爱是理解和接纳","爱是两个完整的人并肩同行"]],
+["如果伴侣和朋友有不同意见，你希望：",["伴侣能坦诚表达立场","先听双方怎么说","不要把我夹在中间","尊重每个人独立判断"]],
+["你会如何处理自己的负面情绪：",["找信任的人聊一聊","自己整理好再沟通","通过运动、爱好释放","暂时不想谈，等情绪过去"]],
+["关系进入平淡期，你会：",["主动安排新鲜体验","建立稳定的小仪式","增加深入交流和陪伴","接受平淡也是亲密的一部分"]],
+["伴侣向你提出建议时，你通常：",["愿意尝试，看看是否有帮助","先理解对方为什么这么想","希望对方先肯定我的感受","保留自己的判断，不盲从"]],
+["你觉得安全感主要来自：",["及时回应和明确表达","持续一致的行动","坦诚沟通和情绪理解","彼此信任与边界感"]],
+["如果恋爱和个人目标发生冲突，你会：",["努力协调，让两者都向前","和伴侣一起商量调整","优先完成当前重要目标","看关系是否支持彼此成长"]],
+["你更习惯怎样道歉：",["马上说对不起并主动修复","解释原因，也承诺改进","先确认对方的感受","用行动弥补，不太会说漂亮话"]],
+["你希望伴侣如何回应你的脆弱：",["给我拥抱和肯定","认真听我说，并陪着我","帮我一起分析解决","尊重我，不把脆弱当成负担"]],
+["遇到心动但性格不同的人，你会：",["先相处看看，享受过程","评估是否适合长期相处","好奇了解对方的内心","尊重差异，也坚持原则"]],
+["当关系出现问题，你通常相信：",["及时沟通能让关系变好","稳定的行动胜过一时承诺","理解彼此才能解决根源","不合适也可以体面放手"]],
+["你最享受恋爱中的哪个瞬间：",["互相心动、热烈表达","日常相伴、踏实安心","被理解、被温柔接住","各自闪光又彼此支持"]],
+["伴侣取得成就时，你会：",["热情庆祝，表达骄傲","默默支持，陪对方走得更远","认真倾听对方的喜悦","真心祝福，也继续经营自己"]],
+["你更希望冲突之后：",["尽快和好，恢复亲密","把问题解决，避免重演","确认彼此感受都被看见","给双方时间，重新调整边界"]],
+["如果对方和你兴趣不同，你会：",["邀请对方体验我的爱好","互相尝试，找到共同点","尊重差异，各自享受","觉得有不同世界也很有魅力"]],
+["你认为长久关系最重要的是：",["持续表达爱与欣赏","责任感和稳定投入","共情、尊重与有效沟通","独立、信任和共同成长"]],
+["完成这次测试，你最想了解：",["我是不是容易冲动心动","我在关系里是否足够安心","我如何表达和接收爱","怎样在亲密中保持自我"]]
+];
+const profiles=[
+["热烈直球型","🔥","你喜欢清晰而有温度的表达，心动时愿意主动靠近。你不太喜欢猜来猜去，更愿意用行动让关系发生。","坦率、真诚、有感染力，能让关系快速升温。","给彼此一点观察和沉淀的时间，热情之外也留意节奏是否一致。","主动表达","真诚热烈","行动派"],
+["温柔守护型","🌷","你习惯用细节和行动表达爱，愿意照顾对方的感受，也重视关系中的稳定。","体贴、可靠，擅长把关心落实在日常。","别忘了表达自己的需要，不必总是做那个照顾所有人的人。","细水长流","体贴包容","稳定陪伴"],
+["敏感共情型","🌙","你对情绪和关系变化很敏锐，重视被理解，也愿意认真理解对方。","共情能力强，能捕捉细节，让伴侣感到被看见。","敏锐不等于每个细节都有隐藏含义，适时确认比独自猜测更轻松。","情绪理解","细腻敏锐","深度连接"],
+["独立清醒型","🪐","你珍惜亲密，也重视个人空间。你希望爱情是并肩同行，而不是彼此消耗。","边界感清晰，有自己的生活重心，关系中相对稳定。","适当表达依恋和需要，让对方知道你也期待靠近。","彼此信任","边界清晰","共同成长"],
+["浪漫理想型","🌸","你容易被仪式感和心动瞬间打动，期待关系里有惊喜，也愿意创造美好回忆。","富有想象力，懂得制造浪漫，让相处充满期待。","也看看日常行动是否与浪漫承诺一致，平凡中的可靠同样珍贵。","仪式感","心动时刻","浪漫表达"],
+["慢热观察型","🍃","你不会轻易交出信任，更愿意通过相处确认彼此是否合拍。","谨慎认真，不容易被短暂热度左右。","可以给自己一些主动表达的机会，不必等到百分之百确定才开始。","循序渐进","认真观察","稳步靠近"],
+["安全感需求型","🧸","明确回应和稳定陪伴对你很重要。你希望关系有确定性，也愿意为稳定付出。","重视承诺，认真经营关系，能给伴侣稳定感。","安全感也可以来自自己的生活与信任，不必把所有情绪都交给对方回应。","稳定回应","明确承诺","安心陪伴"],
+["自由探索型","🦋","你喜欢保有空间，也愿意和伴侣一起探索新鲜事物。","开放、有活力，能让关系保持新鲜与弹性。","在追求自由时，也记得给对方足够清晰的回应和参与感。","自由空间","共同体验","保持新鲜"],
+["理性分析型","🧩","你习惯先理解问题，再寻找解决方式。比起情绪拉扯，你更看重沟通效率。","冷静、有条理，面对矛盾时擅长梳理重点。","先回应情绪再讨论方案，有时一句理解比一个答案更重要。","理性沟通","解决问题","清晰表达"],
+["黏人撒娇型","🐰","你喜欢亲密互动和高频分享，陪伴会让你感到被爱。","表达直接、热情可爱，能让关系充满互动感。","亲密之外也培养自己的兴趣，让想念成为甜蜜而不是压力。","高频互动","亲密陪伴","可爱坦率"],
+["治愈陪伴型","☁️","你相信爱存在于平凡的陪伴里，愿意接住对方，也期待温柔的回应。","耐心、包容，能营造舒服且安全的相处氛围。","照顾别人之前先照顾自己，健康的关系需要双向滋养。","温柔倾听","耐心陪伴","双向滋养"],
+["热情冒险型","🎈","你喜欢新鲜感和共同体验，愿意为爱情创造故事。","积极主动，善于打破沉闷，带来活力。","稳定经营也需要耐心，把短暂兴奋转化为持续投入。","探索世界","积极主动","共同冒险"],
+["边界守护型","🛡️","你很在意尊重和原则，希望双方都能保有完整的自我。","懂得保护自己，也尊重他人的选择。","边界不是隔绝，适时说明自己的感受能让亲密更自然。","尊重原则","互相独立","坦诚沟通"],
+["深情专注型","💞","一旦认定一个人，你就愿意投入时间和心力，重视长期关系。","专一、认真，愿意持续经营承诺。","保持自己的生活重心，爱得深也要记得爱自己。","长期投入","专注坚定","认真经营"],
+["傲娇别扭型","😼","你可能不太擅长直接说出在意，常用玩笑或行动藏起柔软的一面。","有自己的个性，情感表达真实而有层次。","试着把“没事”换成真实表达，让重要的人更容易懂你。","口是心非","外冷内热","需要真诚"],
+["务实行动型","🧰","你更相信做出来的爱。比起华丽的话语，持续可靠的行动更能打动你。","踏实、有责任感，愿意把承诺落在实际生活中。","也别忽略语言表达，告诉对方你的在意，会让付出更容易被感受到。","实际行动","可靠负责","共同规划"],
+["平衡协调型","⚖️","你希望亲密和独立、表达和倾听、浪漫和现实都能找到平衡。","适应力强，善于协调差异，关系观相对成熟。","不必总是做协调者，也可以坦然表达自己的偏好。","互相体谅","灵活平衡","共同商量"],
+["心动感性型","💓","你容易被氛围和细节触动，感受丰富，愿意认真体验每一份心动。","情感丰沛，懂得欣赏关系中的美好瞬间。","重大决定可以给自己一点缓冲，让感受与现实一起参与判断。","感受丰富","珍惜细节","真诚投入"],
+["成长伙伴型","🌱","你期待两个人互相支持、共同成长，既是恋人也是彼此欣赏的伙伴。","有长期视角，愿意支持对方实现目标。","共同成长不意味着步调必须完全一致，允许彼此有不同阶段。","彼此支持","共同成长","独立闪光"]
+];
+let answers=[], current=0;
+function startTest(){document.getElementById('intro').classList.add('hidden');document.getElementById('result').classList.add('hidden');document.getElementById('quiz').classList.remove('hidden');renderQuestion()}
+function renderQuestion(){const q=questions[current];document.getElementById('progressText').textContent=`第${current+1}题 / 共40题`;document.getElementById('progress').style.width=((current+1)/40*100)+'%';document.getElementById('qnum').textContent='QUESTION '+String(current+1).padStart(2,'0');document.getElementById('question').textContent=q[0];const box=document.getElementById('answers');box.innerHTML='';q[1].forEach((a,i)=>{const b=document.createElement('button');b.className='answer'+(answers[current]===i?' selected':'');b.textContent=String.fromCharCode(65+i)+'. '+a;b.onclick=()=>{answers[current]=i;renderQuestion()};box.appendChild(b)});document.getElementById('prev').disabled=current===0;document.getElementById('next').disabled=answers[current]===undefined;document.getElementById('next').textContent=current===39?'查看结果 →':'下一题 →'}
+function previous(){if(current>0){current--;renderQuestion()}}
+function next(){if(answers[current]===undefined)return;if(current<39){current++;renderQuestion()}else showResult()}
+function showResult(){// Each answer maps to one of four broad relationship dimensions; deterministic weighted profile mapping.
+const counts=[0,0,0,0];answers.forEach((a,i)=>counts[(a+i%4)%4]++);
+const dominant=counts.indexOf(Math.max(...counts));
+const idx=(dominant*5 + (answers.reduce((s,a)=>s+a,0)%5))%profiles.length;
+const p=profiles[idx];document.getElementById('quiz').classList.add('hidden');document.getElementById('result').classList.remove('hidden');document.getElementById('resultIcon').textContent=p[1];document.getElementById('resultName').textContent=p[0];document.getElementById('resultSub').textContent='你的专属恋爱人格结果';document.getElementById('resultSummary').innerHTML=`<b>你的作答倾向：</b>更偏向${['主动表达','稳定陪伴','情绪理解','独立平衡'][dominant]}。<br><span style="color:#8b7b85;font-size:13px">这是趣味倾向归纳，不是专业心理测量。</span>`;document.getElementById('description').textContent=p[2];document.getElementById('strength').textContent=p[3];document.getElementById('growth').textContent=p[4];document.getElementById('keywords').innerHTML=p.slice(5).map(x=>`<span class="chip">${x}</span>`).join('');window.scrollTo({top:0,behavior:'smooth'})}
+function restart(){answers=[];current=0;document.getElementById('result').classList.add('hidden');document.getElementById('intro').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'})}
+function shareResult(){const name=document.getElementById('resultName').textContent;const text=`我测出的恋爱人格是「${name}」！你也来测测你的恋爱人格吧～`;if(navigator.share){navigator.share({title:'测测你的恋爱人格',text}).catch(()=>{})}else if(navigator.clipboard){navigator.clipboard.writeText(text).then(()=>alert('结果文案已复制，可以分享给朋友啦！')).catch(()=>alert(text))}else alert(text)}
+</script>
+</body></html>
